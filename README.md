@@ -22,16 +22,16 @@ The primary local deployment target is Minikube.
 
 ## Quick Start
 
-1. Follow the Minikube workflow in [`docs/minikube.md`](/Users/kori/Code/flash-sale/docs/minikube.md).
-2. For non-Kubernetes local development, see [`docs/setup.md`](/Users/kori/Code/flash-sale/docs/setup.md).
+1. Follow the Minikube workflow in [`docs/minikube.md`](docs/minikube.md).
+2. For non-Kubernetes local development, see [`docs/setup.md`](docs/setup.md).
 
 ## Repository Layout
 
-- [`services`](/Users/kori/Code/flash-sale/services): service binaries
-- [`internal`](/Users/kori/Code/flash-sale/internal): shared Go libraries and data access
-- [`web`](/Users/kori/Code/flash-sale/web): frontend app
-- [`deploy`](/Users/kori/Code/flash-sale/deploy): Minikube manifests, Helm chart, Docker assets, SQL migrations
-- [`docs`](/Users/kori/Code/flash-sale/docs): architecture, setup, contracts, testing notes
+- [`services`](services): service binaries
+- [`internal`](internal): shared Go libraries and data access
+- [`web`](web): frontend app
+- [`deploy`](deploy): Minikube manifests, Helm chart, Docker assets, SQL migrations
+- [`docs`](docs): architecture, setup, contracts, testing notes
 
 ## Local Commands
 
