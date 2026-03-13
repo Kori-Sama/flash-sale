@@ -1,0 +1,83 @@
+global:
+  postgresDSN: postgres://flash:flash@postgres:5432/flashsale?sslmode=disable
+  redisAddr: redis-master:6379
+  redisPassword: ""
+  kafkaBrokers: kafka:9092
+  jwtSecret: flash-sale-secret
+  otlpEndpoint: jaeger-collector:4318
+  traceSampleRatio: "1"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: flash-sale.local
+
+autoscaling:
+  gateway:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+services:
+  gateway:
+    enabled: true
+    replicaCount: 2
+    port: 8080
+    image:
+      repository: flash-sale/gateway
+      tag: latest
+      pullPolicy: IfNotPresent
+    env:
+      AUTH_SERVICE_URL: http://flash-sale-auth-service:8081
+      CATALOG_SERVICE_URL: http://flash-sale-catalog-service:8082
+      SECKILL_SERVICE_URL: http://flash-sale-seckill-service:8083
+      ORDER_SERVICE_URL: http://flash-sale-order-service:8084
+      PAYMENT_SERVICE_URL: http://flash-sale-payment-service:8085
+      RATE_LIMIT_RPS: "1000"
+  auth-service:
+    enabled: true
+    replicaCount: 1
+    port: 8081
+    image:
+      repository: flash-sale/auth-service
+      tag: latest
+      pullPolicy: IfNotPresent
+    env: {}
+  catalog-service:
+    enabled: true
+    replicaCount: 1
+    port: 8082
+    image:
+      repository: flash-sale/catalog-service
+      tag: latest
+      pullPolicy: IfNotPresent
+    env: {}
+  seckill-service:
+    enabled: true
+    replicaCount: 2
+    port: 8083
+    image:
+      repository: flash-sale/seckill-service
+      tag: latest
+      pullPolicy: IfNotPresent
+    env: {}
+  order-service:
+    enabled: true
+    replicaCount: 2
+    port: 8084
+    image:
+      repository: flash-sale/order-service
+      tag: latest
+      pullPolicy: IfNotPresent
+    env: {}
+  payment-service:
+    enabled: true
+    replicaCount: 1
+    port: 8085
+    image:
+      repository: flash-sale/payment-service
+      tag: latest
+      pullPolicy: IfNotPresent
+    env: {}
+

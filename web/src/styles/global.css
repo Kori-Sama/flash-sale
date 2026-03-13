@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+  font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  color: #f6efe6;
+  background:
+    radial-gradient(circle at top left, rgba(255, 145, 77, 0.32), transparent 28%),
+    radial-gradient(circle at right center, rgba(255, 92, 92, 0.28), transparent 24%),
+    linear-gradient(145deg, #121212, #21170f 50%, #0b0b0e);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: #ffb067;
+}
+
+.shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 8, 8, 0.55);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  background: none;
+  color: #fff6ec;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.page {
+  padding: 2rem 1.25rem 3rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero-grid,
+.detail-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.hero-card,
+.panel,
+.product-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.hero-card,
+.panel {
+  padding: 1.5rem;
+}
+
+.accent-card {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(135deg, rgba(255, 139, 67, 0.22), rgba(255, 89, 89, 0.22)),
+    rgba(255, 255, 255, 0.04);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: #ffbe7d;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 176, 103, 0.45);
+}
+
+.product-visual,
+.detail-visual {
+  min-height: 260px;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-body {
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.price-row strong {
+  font-size: 1.6rem;
+  color: #fff;
+}
+
+.big-price strong {
+  font-size: 2.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 176, 103, 0.16);
+  color: #ffd4aa;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.primary,
+.ghost {
+  border-radius: 999px;
+  padding: 0.9rem 1.15rem;
+}
+
+.primary {
+  background: linear-gradient(135deg, #ffb067, #ff5c5c);
+  color: #1a0d00;
+  font-weight: 700;
+}
+
+.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff4ea;
+}
+
+input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.hint {
+  color: rgba(255, 243, 233, 0.72);
+}
+
+.error {
+  color: #ff8c8c;
+}
+
+.attempt-panel,
+.detail-panel,
+.payment-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.attempt-status {
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  font-weight: 700;
+}
+
+.order-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .hero-grid,
+  .detail-layout,
+  .section-heading,
+  .order-card,
+  .topbar {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar-actions {
+    flex-wrap: wrap;
+  }
+
+  .page {
+    padding: 1rem;
+  }
+}
+

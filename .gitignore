@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+.idea/
+.vscode/
+tmp/
+.env
+.env.local
+*.log
+bin/
+

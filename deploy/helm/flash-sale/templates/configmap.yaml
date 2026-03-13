@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "flash-sale.fullname" . }}-shared
+  labels:
+    {{- include "flash-sale.labels" . | nindent 4 }}
+data:
+  POSTGRES_DSN: {{ .Values.global.postgresDSN | quote }}
+  REDIS_ADDR: {{ .Values.global.redisAddr | quote }}
+  REDIS_PASSWORD: {{ .Values.global.redisPassword | quote }}
+  KAFKA_BROKERS: {{ .Values.global.kafkaBrokers | quote }}
+  JWT_SECRET: {{ .Values.global.jwtSecret | quote }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.global.otlpEndpoint | quote }}
+  TRACE_SAMPLE_RATIO: {{ .Values.global.traceSampleRatio | quote }}
+
